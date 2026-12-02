@@ -11,6 +11,8 @@ Fecha: 2 de diciembre de 2026
 
 ## 2. Estado del proyecto (comprobado)
 
+> **Actualización:** después de la auditoría se activó git y se corrigieron los **tres hallazgos de prioridad alta** (foto en el pedido, inyección de HTML y tienda en blanco; la categoría inexistente fallaba igual y también quedó corregida). Pruebas en `tests/app.test.js` (`node --test`). Las fotos de 47 productos solo se podrán abrir cuando el sitio esté publicado. La tabla describe el estado **anterior** a los cambios y los números de línea corresponden al primer commit.
+
 | Prioridad | Hallazgo | Evidencia |
 |---|---|---|
 | Alta | **47 de 54 productos mandan el pedido de WhatsApp sin foto**, aunque el formulario promete "las fotos de cada producto". Solo 7 tienen `photo` con URL en línea; publicar el sitio y llenar `siteUrl` no lo arregla porque la ruta sigue siendo relativa. | `web/js/app.js:49` y `:117` |
@@ -106,4 +108,4 @@ Además está el plugin **Playwright** (herramientas de navegador, sin skills). 
 
 - Se revisaron las instalaciones, versiones y descripciones de las skills, y partes de los archivos de las más relevantes. No se leyeron las 97 completas ni se probó cada una.
 - Los hallazgos del sitio salen de leer el código y de probarlo en el navegador local. **No** se ejecutaron los comandos de auditoría de `impeccable` ni de otras skills.
-- No se modificó el sitio ni la configuración. El único archivo nuevo es este.
+- Durante la auditoría no se modificó el sitio ni la configuración. Los cambios posteriores se indican en la sección 2.

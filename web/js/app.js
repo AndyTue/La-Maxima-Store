@@ -9,6 +9,8 @@
   const brand = (slug) => B.find((b) => b.slug === slug);
   const cat = (slug) => C.find((c) => c.slug === slug);
   const product = (id) => P.find((p) => p.id === id);
+  // Todo texto que venga del visitante (URL, buscador) pasa por aquí antes de ir a innerHTML
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const CUR = S.currency ? " " + S.currency : "";   // moneda opcional (STORE.currency)
   const money = (n) => "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const sizeLabel = (p, s) => (p.onOrder?.includes(s) ? `${s} (bajo pedido)` : s);
@@ -41,12 +43,17 @@
     : `<span class="bw bw--${b.cls}">${b.name}</span>`);
   const img = (src, alt, cls = "") => `<img ${cls ? `class="${cls}"` : ""} src="${src}" alt="${alt}" loading="lazy">`;
   const waLink = (t) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t)}`;
-  const productUrl = (p) => {
+  // Dirección pública del sitio, con diagonal final. Vacía si se abre como archivo y no hay siteUrl.
+  const siteBase = () => {
     const base = S.siteUrl || (location.protocol.startsWith("http") ? location.origin + location.pathname.replace(/[^/]*$/, "") : "");
-    return base ? base.replace(/\/?$/, "/") + "producto.html?id=" + p.id : "";
+    return base && base.replace(/\/?$/, "/");
   };
-  // En WhatsApp va la foto original en línea (las recortadas son archivos locales)
-  const photoUrl = (p) => (p.photo || p.images[0]).replace(/width=\d+/, "width=800");
+  const productUrl = (p) => (siteBase() ? siteBase() + "producto.html?id=" + p.id : "");
+  // En WhatsApp va la foto original en línea; si no la hay, la del propio sitio publicado
+  const photoUrl = (p) => {
+    if (p.photo) return p.photo.replace(/width=\d+/, "width=800");
+    return siteBase() ? new URL(p.images[0], siteBase()).href : "";
+  };
 
   /* =========================================================
      Carrito
@@ -114,7 +121,7 @@
         `*${i + 1}. ${p.name}*`,
         `Marca: ${brand(p.brand).name} · Talla: ${sizeLabel(p, l.size)} · Cant: ${l.qty}`,
         `Precio: ${money(p.price * l.qty)}`,
-        /^https?:/.test(photoUrl(p)) ? `Foto: ${photoUrl(p)}` : null,
+        photoUrl(p) ? `Foto: ${photoUrl(p)}` : null,
         link ? `Ver: ${link}` : null,
       ].filter(Boolean).join("\n");
     });
@@ -299,7 +306,7 @@
     $("#search-input").addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
       const res = q ? P.filter((p) => (p.name + " " + brand(p.brand).name + " " + cat(p.category).name).toLowerCase().includes(q)) : [];
-      $("#search-res").innerHTML = res.map((p) => `<a href="producto.html?id=${p.id}"><span>${p.name}</span><span>${money(p.price)}</span></a>`).join("") || (q ? `<p class="muted">Sin resultados para “${q}”</p>` : "");
+      $("#search-res").innerHTML = res.map((p) => `<a href="producto.html?id=${p.id}"><span>${p.name}</span><span>${money(p.price)}</span></a>`).join("") || (q ? `<p class="muted">Sin resultados para “${esc(q)}”</p>` : "");
     });
     $("#search-input").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.value.trim()) location.href = "tienda.html?q=" + encodeURIComponent(e.target.value.trim()); });
 
@@ -374,13 +381,14 @@
     },
 
     shop() {
-      const st = { marca: qs.get("marca") || "", cat: qs.get("cat") || "", q: qs.get("q") || "", nuevo: qs.has("nuevo"), favs: qs.has("favs"), talla: "", precio: "", sort: "rel" };
+      // Una marca o categoría que no existe (enlace viejo o mal escrito) se ignora
+      const st = { marca: brand(qs.get("marca"))?.slug || "", cat: cat(qs.get("cat"))?.slug || "", q: qs.get("q") || "", nuevo: qs.has("nuevo"), favs: qs.has("favs"), talla: "", precio: "", sort: "rel" };
       const SIZES = ["XS", "S", "M", "L", "XL"];
       const PRICES = [["", "Todos"], ["0-1000", "< $1,000"], ["1000-2500", "$1,000 – 2,500"], ["2500-99999", "> $2,500"]];
       const chips = (k, opts) => opts.map(([v, l]) => `<button class="chip ${st[k] === v ? "on" : ""}" data-k="${k}" data-v="${v}">${l}</button>`).join("");
       function title() {
         const t = st.favs ? "Favoritos" : st.marca ? brand(st.marca).name : st.cat ? cat(st.cat).name : st.nuevo ? "Lo nuevo" : st.q ? `“${st.q}”` : "Todo";
-        $("#shop-title").innerHTML = `<span class="it">tienda</span><span class="accent">${t}</span>`;
+        $("#shop-title").innerHTML = `<span class="it">tienda</span><span class="accent">${esc(t)}</span>`;
         document.title = `${t} — La Máxima`;
       }
       function ui() {
