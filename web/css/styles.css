@@ -524,14 +524,6 @@ input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   .nav__links { display: none; }
   .nav__burger { display: grid; }
-  /* Móvil: el tríptico se desliza con el dedo; "Comprar" queda debajo a todo lo ancho */
-  .hero { height: auto; min-height: 0; max-height: none; }
-  .tri { position: relative; height: 80svh; min-height: 500px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .tri::-webkit-scrollbar { display: none; }
-  .tri__panel { flex: 0 0 84%; scroll-snap-align: start; }
-  .tri__panel > img { filter: brightness(.85); }
-  .hero__copy { bottom: calc(64px + 100px); }
-  .hero__cta { position: static; height: 64px; width: 100%; }
   .why__cols { grid-template-columns: 1fr 1fr; row-gap: 50px; }
   .why__col:nth-child(n) { padding-top: 0; }
   .why__col:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -575,6 +567,43 @@ input, select, textarea { font: inherit; color: inherit; }
   .footer__legal div { gap: 20px; }
   .footer__top { grid-template-columns: 1fr; }
   .wa-float span { display: none; }
+}
+
+/* ---------- Héroe en pantallas estrechas o bajas ----------
+   Ocupa una pantalla: las fotos arrancan debajo del menú y el texto va fuera
+   de ellas, así nada tapa caras ni prendas y "Comprar" siempre se ve.
+   Tablet: las 3 marcas a la vez; debajo, título a la izquierda y "Comprar" a la derecha. */
+@media (max-width: 860px), (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto;
+    height: 100vh; height: 100svh; min-height: 520px; max-height: 1100px; padding-top: 100px;
+  }
+  .tri { position: relative; inset: auto; grid-column: 1 / -1; min-height: 0; }
+  .tri__panel > img { object-position: 50% 10%; filter: brightness(.9); transform: none; }
+  .tri__foot { left: 12px; right: 12px; bottom: 10px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; padding-top: 10px; }
+  .hero__copy { position: static; align-self: center; padding: 16px var(--pad); }
+  .hero__copy p { margin: 0 0 10px; }
+  .hero__title { font-size: clamp(36px, 7vw, 50px); }
+  .hero__cta { position: static; align-self: stretch; height: auto; min-height: 64px; }
+}
+/* Teléfono en horizontal: menú y textos más compactos para dejar alto a las fotos */
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav { top: 8px; height: 54px; }
+  .hero { min-height: 320px; padding-top: 70px; }
+  .hero__copy { padding-block: 10px; }
+  .hero__copy p { margin-bottom: 6px; }
+  .hero__title { font-size: 28px; }
+}
+/* Teléfono en vertical: una marca a la vez (se desliza con el dedo) y "Comprar" a todo lo ancho */
+@media (max-width: 600px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; padding-top: 82px; }
+  .tri { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .tri::-webkit-scrollbar { display: none; }
+  .tri__panel { flex: 0 0 84%; scroll-snap-align: start; }
+  .tri__foot { left: 16px; right: 16px; bottom: 12px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero__copy { padding-block: 18px 16px; }
+  .hero__title { font-size: clamp(36px, 13vw, 50px); }
+  .hero__cta { height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
