@@ -1,0 +1,4 @@
+# Cachés y configuración local
+web/.impeccable/
+.claude/settings.local.json
+brag-output*/

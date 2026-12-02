@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Máxima — Calidad y nivel</title>
+  <meta name="description" content="La Máxima: Essentials, Alo, Nude Project, Van Cleef, AllSaints, Valley Dreams y Denim Tears. Pide por WhatsApp.">
+  <link rel="icon" href="assets/logo/isotipo-black.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("mo");try{var p=location.pathname,h=p.replace(/index[.]html$/,"").slice(-1)==="/";if(h&&!sessionStorage.getItem("lm_intro")){sessionStorage.setItem("lm_intro","1");d.classList.add("mo-intro")}}catch(e){}})()</script>
+</head>
+<body data-page="home">
+  <div class="loader" aria-hidden="true"><i></i></div>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="stack">
+    <!-- HERO -->
+    <section class="hero">
+      <!-- Tríptico: una foto de campaña por marca (se llena desde MEDIA.heroPanels en js/data.js) -->
+      <nav class="tri" id="tri" aria-label="Marcas destacadas"></nav>
+      <div class="hero__copy">
+        <p>Calidad y nivel</p>
+        <h1 class="h hero__title">Viste a la<br>"Máxima"</h1>
+      </div>
+      <a class="hero__cta" href="tienda.html">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    </section>
+
+    <!-- ACERCA -->
+    <section class="about" id="acerca">
+      <img id="about-img" src="assets/img/about.webp" alt="Look de Denim Tears en la calle" width="2560" height="1698">
+      <div class="about__inner">
+        <h2 class="h about__title">Acerca<span class="it">nosotros</span></h2>
+        <p>La Máxima es más que una tienda: es un estándar. Reunimos las marcas que mueven la cultura del streetwear y el lujo, y las seleccionamos pieza por pieza para quienes no se conforman con menos.</p>
+        <a class="txt-link" href="#marcas">Ver más</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- MARCAS -->
+    <section class="sec" id="marcas" style="padding-top:120px">
+      <div class="sec-head">
+        <h2 class="h title"><span class="it">las</span><span class="accent">Marcas</span></h2>
+        <a class="view-all" href="tienda.html">Ver todo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </div>
+      <div class="brands" id="brands"></div>
+    </section>
+
+    <!-- LO NUEVO -->
+    <section class="sec" id="nuevo" style="padding-top:120px">
+      <div class="sec-head">
+        <h2 class="h title title--stack"><span class="it">lo</span><span class="accent">Nuevo</span><span class="filters-inline" id="new-filters"></span></h2>
+        <a class="view-all" href="tienda.html?nuevo=1">Ver todo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </div>
+      <div class="grid" id="new-grid"></div>
+    </section>
+
+    <!-- ¿POR QUÉ LA MÁXIMA? (envíos y pagos) -->
+    <section class="sec" id="envios" style="padding-top:120px">
+      <h2 class="h title"><span class="it">¿por qué</span><span class="accent">La Máxima?</span></h2>
+      <div class="why__cols">
+        <div class="why__col">
+          <p>Te lo llevamos a tu puerta o lo recoges con nosotros.</p>
+          <h3 class="h">Envíos</h3>
+          <small>Local y nacional</small>
+        </div>
+        <div class="why__col">
+          <p>Paga como te acomode. Sin cobros en línea.</p>
+          <h3 class="h">Pagos</h3>
+          <small>Transferencia, efectivo, tarjeta</small>
+        </div>
+        <div class="why__col">
+          <p>¿No te quedó? La cambiamos por otra talla o pieza.</p>
+          <h3 class="h">Cambios</h3>
+          <small>7 días desde la entrega</small>
+        </div>
+        <div class="why__col">
+          <p>Tu pedido llega directo a nuestro WhatsApp y te atendemos en persona.</p>
+          <h3 class="h">Atención</h3>
+          <small><a href="envios-y-pagos.html" class="accent">Envíos y pagos ↗</a></small>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="sec" id="categorias" style="padding-top:120px">
+      <div class="sec-head">
+        <h2 class="h title accent">Categorías</h2>
+        <a class="view-all" href="tienda.html">Ver todo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="sec" id="contacto" style="padding-top:120px">
+      <div class="sec-head">
+        <h2 class="h title"><span class="it">hablemos</span><span class="accent">Contacto</span></h2>
+      </div>
+      <div class="stores">
+        <a class="store" data-wa="Hola La Máxima 👋" href="#">
+          <div class="store__img"><img id="store-wa-img" src="assets/img/contact-wa.webp" alt="Look de Essentials" loading="lazy" width="1200" height="1600"></div>
+          <div class="store__txt">
+            <h3 class="h">WhatsApp</h3>
+            <span class="sub">+52 986 122 7116</span>
+            <span class="hrs js-hours"></span>
+          </div>
+        </a>
+        <a class="store" href="https://instagram.com/la_maxima_store" target="_blank" rel="noopener">
+          <div class="store__img"><img id="store-ig-img" src="assets/img/contact-ig.webp" alt="Looks de Nude Project en la calle" loading="lazy" width="1400" height="700"></div>
+          <div class="store__txt">
+            <h3 class="h">Instagram</h3>
+            <span class="sub">@la_maxima_store</span>
+            <span class="hrs">Drops, novedades y fits</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
