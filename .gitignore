@@ -1,4 +1,24 @@
-# Cachés y configuración local
+# Solo se despliega la carpeta web/. Todo lo demás del nivel raíz se ignora
+# (assets de origen, docs, tests, auditorías, capturas, carpetas de WhatsApp, etc.).
+/*
+!/web/
+!/.gitignore
+
+docs/
+
+# Dentro de web/: cachés y archivos locales que no van al servidor
 web/.impeccable/
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+**/*.log
+**/*.tmp
+**/*.bak
+**/node_modules/
+
+# Pruebas y configuración local de Claude y de herramientas
+tests/
+.claude/
 .claude/settings.local.json
 brag-output*/
+
