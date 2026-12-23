@@ -1,0 +1,66 @@
+/* =========================================================
+   LA MÁXIMA — Transiciones
+   Animaciones nativas. Se carga después de styles.css.
+   ========================================================= */
+
+/* Tiempos (en JavaScript, los mismos números) */
+:root {
+  --t-press: 120ms;
+  --t-change: 220ms;
+  --t-panel: 360ms;
+  --t-exit: 220ms;
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);   /* salidas; las entradas usan --ease */
+}
+
+/* ---------- Respuesta al presionar ----------
+   Usa la propiedad scale, que se suma a los transform de hover y de entrada sin pisarlos.
+   La transición de scale está en la lista transition de cada elemento (styles.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active, .checkout:active, .hero__cta:active, .size:active, .chip:active, .check:active,
+  .icon-btn:active, .fav:active, .qty button:active, .qty2 button:active, .seg span:active,
+  .wa-float:active, .to-top:active, .pdp__thumbs button:active { scale: .96; }
+}
+
+/* ---------- Galería del producto ----------
+   La copia de la foto anterior (js/transitions.js) se ve como la original (.stage img o .raw img)
+   y no recibe clics. */
+.photo-ghost { pointer-events: none; }
+
+/* ---------- Carrito ---------- */
+.line { position: relative; }
+/* La que está saliendo (js/app.js): si la lista se vuelve a pintar mientras tanto, no reaparece
+   ni recibe toques */
+.line.is-leaving { opacity: 0; pointer-events: none; }
+/* Resaltado de la línea recién agregada (js/transitions.js): capa encima que solo cambia de
+   opacidad y no recibe clics */
+.line-flash { position: absolute; inset: 0; background: var(--accent-fill); opacity: 0; pointer-events: none; }
+/* Como texto en línea, el contador del carrito lateral no admitiría scale (su latido) */
+.drawer__head .js-cart-count { display: inline-block; }
+
+/* ---------- Paso entre páginas ----------
+   Fundido corto, también con movimiento reducido. Solo al abrir la tienda desde un servidor
+   o publicada; donde el navegador no lo anima, la página cambia sin más. */
+@view-transition { navigation: auto; }
+/* La transición dura lo que su animación más larga: toda capa va en --t-change. Las imágenes
+   heredan la duración de su grupo, así una capa con nombre puede fijar la suya en el grupo. */
+::view-transition-group(*) { animation-duration: var(--t-change); }
+::view-transition-old(root) { animation-duration: 150ms; }
+::view-transition-new(root) { animation-duration: var(--t-change); }
+/* La foto que viaja de la tarjeta a la ficha y de vuelta (el nombre lo pone js/page-transition.js) */
+::view-transition-group(product-photo) { animation-duration: var(--t-panel); }
+/* Sin pareja en la otra página (no viaja): se va y llega al ritmo de la página, sin quedarse encima */
+::view-transition-old(product-photo):only-child { animation-duration: 150ms; }
+::view-transition-new(product-photo):only-child { animation-duration: var(--t-change); }
+/* Movimiento reducido: ninguna capa se desplaza ni cambia de tamaño; solo fundidos */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-name: none !important; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 150ms !important; }
+}
+
+/* El menú tiene su propia capa: se queda quieto mientras la página se funde */
+.nav { view-transition-name: site-nav; }
+/* Con una capa abierta o cerrándose se funde con la página: con capa propia se pintaría encima
+   (las clases las pone js/page-transition.js) */
+.nav-flat-out .nav, .nav-flat-in .nav { view-transition-name: none; }
+/* Su entrada es solo al llegar al sitio (mo-seen la pone js/page-transition.js) */
+.mo.mo-seen .nav { animation: none; }

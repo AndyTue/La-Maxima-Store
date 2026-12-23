@@ -15,9 +15,9 @@
 
   /* ---------- 1. Apariciones al entrar en pantalla ---------- */
   const SELECTORS = [
-    ".sec-head", ".brand-card", ".card", ".cat", ".store", ".why__col",
-    ".info-step", ".faq details", ".info-hero .title", ".shop-head",
-    ".pdp__gallery", ".pdp__info", ".pdp__title", ".cart-page > *", ".soon",
+    ".sec-head", ".brand-card", ".card", ".cat", ".contact__row", ".clean-card", ".clean-list li", ".why__col",
+    ".info-step", ".info-hero .title", ".shop-head",
+    ".pdp__gallery", ".pdp__info", ".pdp__title", ".cart-page > *", ".soon", ".ask",
   ].join(",");
 
   const io = "IntersectionObserver" in window
@@ -84,14 +84,18 @@
     const fit = () => {
       const on = desktop();
       root.classList.remove("curtain");
-      if (on && footer.offsetHeight + 120 < innerHeight * 0.9) {
+      // Solo si el contenido llena la pantalla: con menos, el footer asomaría tapado a medias
+      if (on && main.offsetHeight >= innerHeight && footer.offsetHeight + 120 < innerHeight * 0.9) {
         root.classList.add("curtain");
         root.style.setProperty("--footer-h", footer.offsetHeight + "px");
       }
     };
     fit();
     addEventListener("resize", fit);
-    if ("ResizeObserver" in window) new ResizeObserver(() => { if (root.classList.contains("curtain")) root.style.setProperty("--footer-h", footer.offsetHeight + "px"); }).observe(footer);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => { if (root.classList.contains("curtain")) root.style.setProperty("--footer-h", footer.offsetHeight + "px"); }).observe(footer);
+      new ResizeObserver(fit).observe(main);   // filtrar o quitar favoritos cambia el alto
+    }
     addEventListener("load", fit);
   }
 })();

@@ -6,7 +6,10 @@
   <title>Envíos y pagos — La Máxima</title>
   <link rel="icon" href="assets/logo/isotipo-black.png">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/transitions.css">
+  <link rel="expect" href="#lm-ready" blocking="render">
   <script>(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("mo");try{var p=location.pathname,h=p.replace(/index[.]html$/,"").slice(-1)==="/";if(h&&!sessionStorage.getItem("lm_intro")){sessionStorage.setItem("lm_intro","1");d.classList.add("mo-intro")}}catch(e){}})()</script>
+  <script src="js/page-transition.js"></script>
 </head>
 <body data-page="info">
   <div id="site-header"></div>
@@ -35,9 +38,9 @@
           <small>Se acuerda por WhatsApp</small>
         </div>
         <div class="why__col" id="cambios">
-          <p>Cambio de talla o pieza. La prenda debe estar sin uso, con etiquetas y empaque.</p>
+          <p>No hay cambios ni devoluciones de piezas. Te recomendamos verificar tu pieza en tienda.</p>
           <h3 class="h">Cambios</h3>
-          <small>7 días desde la entrega</small>
+          <small>Revisa antes de comprar</small>
         </div>
         <div class="why__col" id="recoger">
           <p>Recoge tu pedido sin costo. Te mandamos la ubicación al confirmar.</p>
@@ -46,18 +49,12 @@
         </div>
       </div>
     </section>
-
-    <section class="faq" id="faq">
-      <div class="sec-head"><h2 class="h title"><span class="it">preguntas</span><span class="accent">Frecuentes</span></h2></div>
-      <details><summary>¿Cómo sé si hay mi talla?</summary><p>Al recibir tu pedido confirmamos disponibilidad antes de cobrarte.</p></details>
-      <details><summary>¿Puedo apartar una pieza?</summary><p>Escríbenos por WhatsApp y te decimos las opciones de apartado.</p></details>
-      <details><summary>¿Cuánto cuesta el envío?</summary><p>Depende de tu ciudad. Te damos el costo exacto al confirmar tu pedido.</p></details>
-      <details><summary>¿Hacen factura?</summary><p>Pregúntanos por WhatsApp al hacer tu pedido.</p></details>
-    </section>
   </main>
   <div id="site-footer"></div>
   <script src="js/data.js"></script>
+  <script src="js/transitions.js"></script>
   <script src="js/app.js"></script>
   <script src="js/motion.js"></script>
+  <div id="lm-ready" hidden></div>
 </body>
 </html>
