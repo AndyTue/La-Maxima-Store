@@ -16,7 +16,9 @@ web/.impeccable/
 **/*.bak
 **/node_modules/
 
-# Pruebas y configuración local de Claude y de herramientas
+# Auditorías y pruebas, configuración local de Claude y de herramientas
+AUDITORIA-ANIMACIONES.md
+AUDITORIA-SKILLS.md
 tests/
 .claude/
 .claude/settings.local.json
