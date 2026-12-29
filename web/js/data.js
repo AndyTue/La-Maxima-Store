@@ -34,16 +34,17 @@ window.MEDIA = {
 };
 
 /* logo: archivo/URL del logo oficial (se pinta en blanco). Vacío = nombre tipográfico.
-   image: foto de un producto de esa marca (fondo de la tarjeta de marca). */
+   image: foto de un producto en venta de esa marca (fondo de la tarjeta de marca). */
 window.BRANDS = [
-  { slug: "adidas",        name: "Adidas",        cls: "adidas",     logo: "", image: "assets/img/brand-adidas.webp" },
-  { slug: "essentials",    name: "Essentials",    cls: "essentials", logo: "", image: "assets/img/brand-essentials.webp" },
-  { slug: "alo",           name: "Alo",           cls: "alo",        logo: "assets/brands/alo.svg", image: "assets/img/brand-alo.webp" },
-  { slug: "nude-project",  name: "Nude Project",  cls: "nude",       logo: "assets/brands/nude-project.svg", image: "assets/img/brand-nude-project.webp" },
+  { slug: "adidas",        name: "Adidas",        cls: "adidas",     logo: "", image: "assets/products/adidas-cny-guinda-3.webp" },
+  { slug: "essentials",    name: "Essentials",    cls: "essentials", logo: "", image: "assets/products/essentials-hoodie-gris-4.webp" },
+  { slug: "alo",           name: "Alo",           cls: "alo",        logo: "assets/brands/alo.svg", image: "assets/products/alo-accolade-hoodie-black-1.webp" },
+  { slug: "nude-project",  name: "Nude Project",  cls: "nude",       logo: "assets/brands/nude-project.svg", image: "assets/products/nude-project-greene-blanca-4.webp" },
   { slug: "van-cleef",     name: "Van Cleef",     cls: "vancleef",   logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Van_Cleef_Arpels_logo.svg", image: "assets/img/brand-van-cleef.webp" },
-  { slug: "allsaints",     name: "AllSaints",     cls: "allsaints",  logo: "", image: "assets/img/brand-allsaints.webp" },
-  { slug: "valley-dreams", name: "Valley Dreams", cls: "valley",     logo: "", image: "assets/img/brand-valley-dreams.webp" },
+  { slug: "allsaints",     name: "AllSaints",     cls: "allsaints",  logo: "", image: "assets/products/allsaints-negra-underground-3.webp" },
+  { slug: "valley-dreams", name: "Valley Dreams", cls: "valley",     logo: "", image: "assets/img/brand-valley-sea-cluster.webp" },
   { slug: "denim-tears",   name: "Denim Tears",   cls: "denim",      logo: "assets/brands/denim-tears.svg", image: "assets/img/brand-denim-tears.webp" },
+  { slug: "polo-ralph-lauren", name: "Polo Ralph Lauren", cls: "polo", logo: "", image: "assets/products/polo-hoodie-zip-gris-1.webp" },
 ];
 
 /* image: foto de un producto en venta (chamarras: tres fotos del catálogo en fila). pos: parte de la foto que se conserva al recortar. */
@@ -52,6 +53,7 @@ window.CATEGORIES = [
   { slug: "hoodies",  name: "Hoodies",  image: "assets/products/essentials-hoodie-light-oatmeal-5.webp", pos: "50% 40%" },
   { slug: "pants",    name: "Pants",    image: "assets/products/denim-tears-wreath-pants-negro-4.webp", pos: "50% 30%" },
   { slug: "joyeria",  name: "Joyería y accesorios", short: "Joyería", image: "assets/products/vc-pulso-oro-verde-1.webp", pos: "25% 48%" },
+  { slug: "shorts",   name: "Shorts",   image: "assets/products/valley-short-jorts-negro-1.webp", pos: "50% 38%" },
   { slug: "chamarras", name: "Chamarras", image: "assets/img/cat-chamarras-fila.webp", pos: "50% 50%" },
 ];
 
@@ -60,7 +62,7 @@ const B = "https://basains.com/cdn/shop/files/";
 const W = "&width=1000";
 const C = "https://cdn.shopify.com/s/files/1/0680/1634/1289/files/";
 /* Fotos de producto con su fondo ("raw"; "light" si es claro) en assets/products/<id>-<n>.webp.
-   "photo" es la foto original en línea: se manda en el pedido por WhatsApp. */
+   "photo" es la foto original en línea: solo referencia, la tienda no la usa. */
 const LOCAL = (id, n) => Array.from({ length: n }, (_, i) => `assets/products/${id}-${i + 1}.webp`);
 
 /* Nude Project: la foto principal es la espalda (archivo -2), donde va el estampado. */
@@ -102,7 +104,7 @@ const DT_HOODIE = (key, color) => ({
 const DT_SHORT = (key, color) => ({
   id: `denim-tears-wreath-short-${key}`,
   name: `The Cotton Wreath Short ${color}`,
-  brand: "denim-tears", category: "pants", price: 1799, sizes: SIZES, raw: true,
+  brand: "denim-tears", category: "shorts", price: 1799, sizes: SIZES, raw: true,
   desc: [
     "The Cotton Wreath Short de Denim Tears: el short deportivo con las coronas de algodón que identifican a la marca fundada por Tremaine Emory, un diseño que hace referencia a la historia del algodón y de la diáspora africana.",
     "Estampado Cotton Wreath en color blanco sobre el frente, cintura elástica y largo cerca de la rodilla. Combina con The Cotton Wreath Hoodie para armar el conjunto.",
@@ -154,6 +156,31 @@ const ESSENTIALS = (key, name, price, n, photo, desc) => ({
 const BAS = "https://cdn.shopify.com/s/files/1/0818/2461/2661/files/";
 const FF = "https://cdn-images.farfetch-contents.com/";
 const PULLOVER = "Algodón de peso pesado tipo French terry, capucha doble, hombros caídos, bolsa canguro y puños y bajo acanalados. Corte oversize y unisex.";
+
+/* Valley Dreams (Vale Forever). El precio es el número después del nombre; fotos con fondo claro. */
+const VALLEY = (id, name, category, price, n, photo, desc) => ({
+  id: `valley-${id}`,
+  name, brand: "valley-dreams", category, price, sizes: ["S", "M", "L", "XL"], raw: true, light: true,
+  desc: [...desc, "Tallas S, M, L y XL."],
+  photo,
+  images: LOCAL(`valley-${id}`, n),
+});
+const SHORT = (key, name, price, n, photo, desc) => VALLEY(`short-jorts-${key}`, name, "shorts", price, n, photo, desc);
+const HOODIE = (key, name, price, n, photo, desc) => VALLEY(`hoodie-${key}`, name, "hoodies", price, n, photo, desc);
+const TEE = (key, name, price, n, photo, desc) => VALLEY(`playera-${key}`, name, "playeras", price, n, photo, desc);
+const KV = "https://cdn.shopify.com/s/files/1/0620/3703/3050/files/";
+const JORTS = "Parches bordados en todo el frente y el logo Valley en letras aplicadas con pedrería. Cinturilla con cordón y presillas, largo cerca de la rodilla.";
+
+/* Polo Ralph Lauren: un producto por color. El precio es el número después del nombre. */
+const POLO = (key, name, price, photo, desc) => ({
+  id: `polo-hoodie-zip-${key}`,
+  name, brand: "polo-ralph-lauren", category: "hoodies", price, sizes: ["S", "M", "L", "XL"], raw: true, light: true,
+  desc: [desc, "Capucha con cordones, bolsas al frente y puños y bajo acanalados. Algodón, unisex.", "Tallas S, M, L y XL."],
+  photo,
+  images: LOCAL(`polo-hoodie-zip-${key}`, 7),
+});
+const ML = "https://http2.mlstatic.com/D_NQ_NP_2X_";
+const ML_FIN = "_112026-F-ralph-lauren-hoodie-cremallera-capucha-gris.webp";
 
 window.PRODUCTS = [
   // ——— Denim Tears ———
@@ -344,6 +371,94 @@ window.PRODUCTS = [
     "Hoodie Fear of God Essentials FW25 de mujer con cierre completo en Heather Stone, un beige claro jaspeado, con el logo tono sobre tono en la espalda.",
     "Fleece con capucha, bolsas al frente, puños y bajo acanalados y etiqueta Essentials en la manga.",
   ]),
+  // ——— Valley Dreams ———
+  SHORT("denim", "Short Valley Dreams 1980s Jorts Denim", 1250, 2, KV + "valleydreams1980jorts.png?v=1778213252" + W, [
+    "Jorts Valley Dreams 1980s en mezclilla azul deslavada.", JORTS,
+  ]),
+  SHORT("cafe", "Short Valley Dreams 1980s Jorts Café", 1250, 2, KV + "valleyjortbrown.png?v=1775622760" + W, [
+    "Jorts Valley Dreams 1980s en mezclilla café deslavada.", JORTS,
+  ]),
+  SHORT("negro", "Short Valley Dreams 1980s Jorts Negro", 1250, 2, FF + "34/48/39/53/34483953_84535322_1000.jpg", [
+    "Jorts Valley Dreams 1980s en mezclilla negra deslavada.", JORTS,
+  ]),
+  HOODIE("sea-cluster-negro", "Hoodie Vale Forever Sea Cluster Zip Negro", 1050, 5, "https://valleyclothingwebsite.com/images/e0f27d05460f-1200.webp", [
+    "Hoodie Vale Forever Sea Cluster (Pluto Clustered) con cierre completo en negro.",
+    "Aplicaciones de cristales, escudo bordado al pecho y Valley Dreams en letras rojas en la espalda.",
+  ]),
+  HOODIE("pluto-azul", "Hoodie Vale Forever Pluto Cluster Zip Azul Claro", 1050, 3, "https://cdn.shopify.com/s/files/1/0760/4070/0184/files/ValeForeverSeaClusterZipUp_LightBlue.png?v=1784328731" + W, [
+    "Hoodie Vale Forever con cierre metálico completo en azul claro, 100% algodón de alto gramaje con acabado vintage.",
+    "Cristales tipo cluster en cuerpo, mangas y capucha, escudo bordado, bolsillos frontales y corte relajado.",
+  ]),
+  HOODIE("rosa", "Hoodie Valley Dreams Zip Rosa", 1050, 2, "https://img.joomcdn.net/c5c432f36c5e529ec54f04e6d3b566beb8631fdb_1024_1024.jpeg", [
+    "Hoodie Valley Dreams con cierre en rosa, con gráfico estampado al frente y espalda lisa.",
+    "100% algodón, capucha y manga larga. Unisex.",
+  ]),
+  HOODIE("watchdog", "Hoodie Vale Forever Watchdog Negro Vintage", 1050, 1, "https://cdn.shopify.com/s/files/1/1050/9588/9235/files/Vale_Forever_Watchdog_Hoodie_Vintage_Black.jpg?v=1790444796" + W, [
+    "Hoodie Vale Forever Watchdog en negro vintage, con acabado ligeramente deslavado.",
+    "Gráfico Watchdog y Valley Sport Dept al frente, letras en las mangas y corte cómodo.",
+  ]),
+  HOODIE("big-dog", "Hoodie Vale Forever Big Dog Negro", 1050, 2, "https://cdn.shopify.com/s/files/1/0505/1088/9140/files/eqkzpkgahgynwwabeb9y.png?v=1796157497" + W, [
+    "Hoodie Vale Forever Big Dog en negro deslavado.",
+    "Gráfico Big Dog con cadenas y Valley Sport Dept al frente y en las mangas, tela suave y corte relajado.",
+  ]),
+  HOODIE("sunny", "Hoodie Vale Forever Sunny Zip Negro", 1050, 2, "https://cdn.shopify.com/s/files/1/0605/5323/2641/files/vale-forever-sunny-zip-up-hoodie-black-resellzone-1.jpg?v=1789636459" + W, [
+    "Hoodie Vale Forever Sunny con cierre completo en negro deslavado.",
+    "Parches Valley Dreams en rojo, sol y luna bordados al frente, costuras en contraste y detalles en las mangas.",
+  ]),
+  HOODIE("religion", "Hoodie Vale Forever Religion Zip Negro", 1050, 1, "https://images.stockx.com/images/Vale-Forever-Religion-Zip-Up-Hoodie-Black.jpg?fit=fill&bg=FFFFFF&w=1000", [
+    "Hoodie Vale Forever Religion con cierre completo en negro deslavado.",
+    "Aplicación Valley Forever con orillas deshiladas, estampado Property of Valley Dreams, número 14 en la manga y costuras en zigzag.",
+  ]),
+  // ——— Valley Dreams · playeras ———
+  TEE("dragon", "Playera Vale Forever Enter The Dragon Negra", 750, 1, "https://cdn.shopify.com/s/files/1/0523/7935/3238/files/Untitleddesign_8.jpg?v=1758654570&width=1000", [
+    "Playera Vale Forever Enter The Dragon en negro deslavado.",
+    "Dragón en gran tamaño alrededor de las letras Valley Dreams, con detalles de pedrería. Algodón de peso pesado.",
+  ]),
+  TEE("alien", "Playera Valley Dreams Alien Blanca", 750, 5, "https://http2.mlstatic.com/D_NQ_NP_2X_624143-MLM104841291271_012026-F-valley-t-shirt-men-green-alien-wash-material-cotton-tee.webp", [
+    "Playera Valley Dreams en blanco con lavado amarillento y un alien verde estampado al frente.",
+    "Algodón, cuello redondo, manga corta y corte suelto.",
+  ]),
+  TEE("stanley", "Playera Vale Forever Stanley Verde", 750, 1, FF + "36/36/08/67/36360867_95625689_1000.jpg", [
+    "Playera Vale Forever Stanley en verde.",
+    "Logo estampado al frente, cuello redondo, manga corta y bajo recto.",
+  ]),
+  TEE("graffiti", "Playera Vale Forever Bling Graffiti Gris", 750, 2, FF + "33/55/89/92/33558992_76219395_1000.jpg", [
+    "Playera Vale Forever Bling Graffiti en gris oscuro deslavado.",
+    "Gráfico Valley Fest al frente, cuello redondo y manga corta.",
+  ]),
+  TEE("fallen", "Playera Vale Forever Fallen Bling Blanca", 750, 2, "https://image.goat.com/transform/v1/attachments/product_template_additional_pictures/images/111/063/599/original/1636679_01.jpg.jpeg?width=1000", [
+    "Playera Vale Forever Fallen Bling en blanco.",
+    "Gráfico Valley Dreams al frente con detalles de pedrería y espalda lisa.",
+  ]),
+  TEE("coaster", "Playera Valley Dreams Ghost Roller Coaster Negra", 750, 2, "https://valleydreams.com.co/wp-content/uploads/2026/11/Gemini_Generated_Image_dbluqldbluqldblu.jpg", [
+    "Playera Valley Dreams Ghost Roller Coaster en negro.",
+    "Esqueletos en una montaña rusa en llamas al frente y espalda lisa.",
+  ]),
+  TEE("xhale", "Playera Vale Forever Xhale Bling Negra", 750, 2, "https://images.stockx.com/images/Vale-Forever-Xhale-Bling-Tee-Black.jpg?fit=fill&bg=FFFFFF&w=1000", [
+    "Playera Vale Forever Xhale Bling en negro deslavado.",
+    "Gráfico Valley Dreams al frente con detalles brillantes y espalda lisa.",
+  ]),
+  TEE("polo", "Playera Polo Valley Dreams Racing Azul", 750, 2, "https://valleydreams.com.co/wp-content/uploads/2026/12/Valley-Dreams-Racing-Polo-Shirt-1.png", [
+    "Playera tipo polo Valley Dreams Racing con franjas horizontales azules y negras y cuello blanco.",
+    "Parches de estrellas y cuadros de carreras, letras Dreams al frente y manga corta.",
+  ]),
+  TEE("peace", "Playera Vale Forever World Peace Blanca", 750, 2, FF + "40/29/56/23/40295623_102324638_1000.jpg", [
+    "Playera Vale Forever World Peace en blanco.",
+    "Gráfico al frente y logo en la espalda, 100% algodón, cuello redondo y manga corta.",
+  ]),
+  TEE("beige", "Playera Vale Forever Valley Dreams Beige", 750, 7, "https://valleclothing.net/images/b4a2f6366c0b-1200.webp", [
+    "Playera Vale Forever Valley Dreams en beige.",
+    "Ilustración Valley Dreams a color al frente y cartel de gira en la espalda.",
+  ]),
+  TEE("saturday", "Playera Manga Larga Vale Forever Saturday Blanca", 750, 2, "https://image.goat.com/transform/v1/attachments/product_template_additional_pictures/images/108/061/545/original/1574803_01.jpg.jpeg?width=1000", [
+    "Playera de manga larga Vale Forever Saturday en blanco.",
+    "Gráfico de caricatura y letras Valley Dreams al frente, con estampados en las mangas.",
+  ]),
+  // ——— Polo Ralph Lauren ———
+  POLO("gris", "Hoodie Polo Ralph Lauren Zip Gris", 1899, ML + "870031-MLM120689428006" + ML_FIN,
+    "Hoodie Polo Ralph Lauren con cierre completo en gris jaspeado claro, con el jugador de polo bordado en azul marino al pecho."),
+  POLO("negro", "Hoodie Polo Ralph Lauren Zip Negro", 1899, ML + "765883-MLM120689339176" + ML_FIN,
+    "Hoodie Polo Ralph Lauren con cierre completo en negro, con el jugador de polo bordado en rojo al pecho."),
   // ——— Van Cleef · joyería (fotos originales, sin recorte de fondo) ———
   {
     id: "vc-collar-oro-negro",
@@ -448,3 +563,11 @@ window.PRODUCTS = [
     images: LOCAL("pulsera-blanco", 1),
   },
 ];
+
+/* Marcas ocultas: no salen en la tienda (productos, recuadro, carrusel). Sus datos y fotos
+   siguen arriba; para volver a mostrarlas, quítalas de la lista. Las categorías que se
+   quedan sin productos también se ocultan. */
+const OCULTAS = ["denim-tears"];
+window.PRODUCTS = window.PRODUCTS.filter((p) => !OCULTAS.includes(p.brand));
+window.BRANDS = window.BRANDS.filter((b) => !OCULTAS.includes(b.slug));
+window.CATEGORIES = window.CATEGORIES.filter((c) => window.PRODUCTS.some((p) => p.category === c.slug));

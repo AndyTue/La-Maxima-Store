@@ -51,11 +51,6 @@
     return base && base.replace(/\/?$/, "/");
   };
   const productUrl = (p) => (siteBase() ? siteBase() + "producto.html?id=" + p.id : "");
-  // En WhatsApp va la foto original en línea; si no la hay, la del propio sitio publicado
-  const photoUrl = (p) => {
-    if (p.photo) return p.photo.replace(/width=\d+/, "width=800");
-    return siteBase() ? new URL(p.images[0], siteBase()).href : "";
-  };
 
   /* =========================================================
      Carrito
@@ -176,7 +171,7 @@
     if (fv) { e.preventDefault(); return toggleFav(fv.dataset.fav, fv); }
   });
 
-  /* ---------- Pedido por WhatsApp (con foto de cada producto) ---------- */
+  /* ---------- Pedido por WhatsApp ---------- */
   function buildMessage(f) {
     const items = cart.map((l, i) => {
       const p = product(l.id);
@@ -185,7 +180,6 @@
         `*${i + 1}. ${p.name}*`,
         `Marca: ${brand(p.brand).name} · Talla: ${sizeLabel(p, l.size)} · Cant: ${l.qty}`,
         `Precio: ${money(p.price * l.qty)}`,
-        photoUrl(p) ? `Foto: ${photoUrl(p)}` : null,
         link ? `Ver: ${link}` : null,
       ].filter(Boolean).join("\n");
     });
@@ -262,7 +256,7 @@
         </div>
         <div class="footer__contact">
           <h2>Cleaning</h2>
-          <span>Limpieza de tenis y gorras<br>Desde $70</span>
+          <span>Limpieza de tenis y gorras</span>
           <a href="https://instagram.com/${S.instagramCleaning}" target="_blank" rel="noopener">${I.ig}@${S.instagramCleaning}</a>
           <a href="cleaning.html">Ver servicios</a>
         </div>
@@ -296,7 +290,7 @@
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
       <form class="modal__box" id="order-form">
         <h3 class="h" id="m-title">Tu pedido</h3>
-        <span class="lead">Completa tus datos: se abre WhatsApp con tu pedido y las fotos de cada producto.</span>
+        <span class="lead">Completa tus datos: se abre WhatsApp con tu pedido.</span>
         <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required placeholder="Tu nombre"></div>
         <div class="field"><label>Entrega</label><div class="seg">
           <label><input type="radio" name="entrega" value="Envío a domicilio" checked><span>Envío a domicilio</span></label>
@@ -326,12 +320,17 @@
   function openDrawer() { $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); }
   function closeDrawer(hideOverlay = true) { $("#drawer").classList.remove("open"); if (hideOverlay) $("#overlay").classList.remove("open"); }
 
-  /* Flecha para subir: solo se ve cuando el pie de página está en pantalla */
+  /* Flecha para subir: solo se ve cuando el pie de página está en pantalla. Se mide dónde acaba
+     <main> y no el pie: con el efecto telón el pie es fijo y va detrás del contenido */
   function toTop() {
-    const btn = $(".to-top");
-    if (!btn || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(([en]) => btn.classList.toggle("is-hidden", !en.isIntersecting)).observe($("#site-footer"));
+    const btn = $(".to-top"), main = $("main");
+    if (!btn || !main?.getBoundingClientRect) return;   // sin maquetación (pruebas) no hay qué medir
+    const upd = () => btn.classList.toggle("is-hidden", main.getBoundingClientRect().bottom > innerHeight - 120);
+    addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    if ("ResizeObserver" in window) new ResizeObserver(upd).observe(main);
     btn.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+    upd();
   }
 
   function mountLayout() {
@@ -495,7 +494,10 @@
       const chk = $("#new-filters");
       chk.innerHTML = C.map((c) => `<button class="check" data-c="${c.slug}"><i></i>${c.short || c.name}</button>`).join("");
       const renderNew = () => {
-        const list = P.filter((p) => !sel.size || sel.has(p.category)).slice(0, 8);
+        // Una pieza por marca en cada vuelta, para que no se llene con una sola
+        const porMarca = B.map((b) => P.filter((p) => p.brand === b.slug && (!sel.size || sel.has(p.category))));
+        const vueltas = Math.max(0, ...porMarca.map((l) => l.length));
+        const list = Array.from({ length: vueltas }, (_, i) => porMarca.map((l) => l[i]).filter(Boolean)).flat().slice(0, 8);
         drawGrid($("#new-grid"), list.map(cardHTML).join("") || soonHTML());
       };
       chk.addEventListener("click", (e) => {
