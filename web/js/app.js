@@ -289,6 +289,7 @@
     </aside>
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
       <form class="modal__box" id="order-form">
+        <button class="modal__close" type="button" data-close="modal" aria-label="Cerrar">${I.x}</button>
         <h3 class="h" id="m-title">Tu pedido</h3>
         <span class="lead">Completa tus datos: se abre WhatsApp con tu pedido.</span>
         <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required placeholder="Tu nombre"></div>
@@ -302,7 +303,7 @@
           <label><input type="radio" name="pago" value="Tarjeta"><span>Tarjeta</span></label></div></div>
         <div class="field"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" placeholder="Algo que debamos saber"></textarea></div>
         <div class="modal__actions">
-          <button class="checkout" type="submit">${I.wa}Enviar pedido · <span class="js-subtotal"></span></button>
+          <button class="checkout" type="submit">${I.wa}<span>Enviar pedido · <span class="js-subtotal"></span></span></button>
           <button class="btn btn--line btn--block" type="button" data-close="modal">Seguir comprando</button>
           <p class="note">No se cobra nada aquí. Confirmamos disponibilidad y pago por WhatsApp.</p>
         </div>

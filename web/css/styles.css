@@ -444,6 +444,20 @@ input, select, textarea { font: inherit; color: inherit; }
 .seg input:focus-visible + span { outline: 2px solid var(--accent); }
 .modal__actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
 .note { font-size: 11px; color: var(--muted); text-align: center; margin: 4px 0 0; }
+.modal__close { display: none; }
+/* Móvil (vertical y horizontal): tacha fija arriba del formulario, aun al desplazarlo */
+@media (max-width: 600px), (max-height: 500px) {
+  .modal { padding: 10px; }
+  .modal__box { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); padding: 20px; overscroll-behavior: contain; }
+  .modal__close { display: grid; place-items: center; position: sticky; top: -8px; z-index: 1; float: right; width: 44px; height: 44px; margin: -8px -8px 0 8px; background: #111; border: 1px solid #3a3a3a; }
+  .modal__close svg { width: 22px; height: 22px; }
+  /* 16px: con menos, iOS hace zoom al tocar un campo */
+  .field input, .field textarea { font-size: 16px; }
+  .seg { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  .seg span { height: 100%; display: grid; place-items: center; }
+  .modal__actions .checkout { font-size: 16px; white-space: nowrap; }
+  .modal__actions .checkout svg { flex: none; }
+}
 
 /* Búsqueda */
 .search { position: fixed; inset: 0; z-index: 85; background: rgba(17,17,17,.98); padding: 140px var(--pad) var(--pad); }
@@ -643,6 +657,15 @@ input, select, textarea { font: inherit; color: inherit; }
   .footer__top { grid-template-columns: 1fr; }
   .wa-float span { display: none; }
 }
+
+/* ---------- Producto en teléfono: pegado al menú y con la compra más arriba ---------- */
+@media (max-width: 600px) {
+  .page:has(.pdp) { padding-top: 86px; } /* el menú termina en 74px */
+  .pdp { gap: 14px; }
+  .pdp__brand { margin-bottom: 8px; }
+  .pdp__title { font-size: clamp(26px, 8vw, 34px); text-align: left; text-wrap: balance; }
+}
+@media (max-height: 500px) and (orientation: landscape) { .page:has(.pdp) { padding-top: 74px; } }
 
 /* ---------- Hero en pantallas estrechas o bajas ---------- */
 /* Tablet vertical: dos marcas a la vez */
