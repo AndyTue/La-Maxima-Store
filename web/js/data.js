@@ -153,11 +153,11 @@ const ESSENTIALS = (key, name, price, n, photo, desc) => ({
   photo,
   images: LOCAL(`essentials-hoodie-${key}`, n),
 });
-// Shorts y pants Essentials (tallas XS a XL, igual que los hoodies).
+// Playeras, shorts y pants Essentials (tallas XS a XL, igual que los hoodies).
 const ESS_ROPA = (tipo, key, name, price, n, photo, desc) => ({
   ...ESSENTIALS(key, name, price, n, photo, desc),
   id: `essentials-${tipo}-${key}`,
-  category: tipo === "short" ? "shorts" : "pants",
+  category: { playera: "playeras", short: "shorts", pants: "pants" }[tipo],
   images: LOCAL(`essentials-${tipo}-${key}`, n),
 });
 const BAS = "https://cdn.shopify.com/s/files/1/0818/2461/2661/files/";
@@ -326,6 +326,23 @@ window.PRODUCTS = [
   ALO_FLEECE("black", "Negro", "54_7c3f3078-59a4-4b67-837c-fcb18c705e32.jpg?v=1779729916"),
   ALO_FLEECE("brown", "Café", "84_7588d051-688e-4ce4-a954-7a2c6fd6cbc9.jpg?v=1779729470"),
   ALO_FLEECE("beige", "Beige", "18_ba1c80e3-5309-4380-ad31-ab3b5f5faecb.jpg?v=1779729765"),
+  // ——— Alo · quarter zip y pantalón ———
+  {
+    id: "alo-quarter-zip-negro",
+    name: "Sudadera Alo Accolade Quarter Zip Negra",
+    brand: "alo", category: "hoodies", price: 999, sizes: SIZES, raw: true, light: true,
+    desc: ["Sudadera Alo Accolade de medio cierre en negro.", "Cuello alto, corte boxy oversized y french terry con interior afelpado.", "Tallas XS, S, M, L y XL."],
+    photo: FF + "36/59/57/45/36595745_68604554_1000.jpg",
+    images: LOCAL("alo-quarter-zip-negro", 3),
+  },
+  {
+    id: "alo-pants-cafe",
+    name: "Pants Alo Yoga Café",
+    brand: "alo", category: "pants", price: 999, sizes: SIZES, raw: true, light: true,
+    desc: ["Pantalón Alo Yoga en café espresso, holgado y de pierna recta.", "Pliegues al frente, pretina elástica con logo y tejido ligero con elasticidad.", "Tallas XS, S, M, L y XL."],
+    photo: "https://arella.com.mx/wp-content/uploads/2026/12/439.jpeg",
+    images: LOCAL("alo-pants-cafe", 2),
+  },
   // ——— Essentials Fear of God ———
   ESSENTIALS("gris", "Hoodie Essentials SS22 Gris", 650, 5, BAS + "2_2a2dc8ea-ab61-411c-bc55-851a4161534f.png?v=1781504950" + W, [
     "Hoodie Fear of God Essentials SS22 en gris jaspeado, con el logo en negro al pecho y en grande en la espalda.",
@@ -339,19 +356,19 @@ window.PRODUCTS = [
     "Hoodie Fear of God Essentials SS22 en Light Oatmeal, un avena claro jaspeado, con el logo en negro al pecho y en grande en la espalda.",
     PULLOVER,
   ]),
-  ESSENTIALS("negro", "Hoodie Essentials SS24 Negro", 780, 3, FF + "27/35/86/22/27358622_98238796_1000.jpg", [
+  ESSENTIALS("negro", "Hoodie Essentials SS24 Negro", 750, 3, FF + "27/35/86/22/27358622_98238796_1000.jpg", [
     "Hoodie Fear of God Essentials en negro, con el logo en blanco al pecho y en grande en la espalda.",
     "100% algodón, capucha clásica, hombros caídos y manga larga.",
   ]),
-  ESSENTIALS("zip-negro", "Hoodie Essentials SS25 Zip Negro", 780, 4, FF + "39/15/31/66/39153166_97333054_1000.jpg", [
+  ESSENTIALS("zip-negro", "Hoodie Essentials SS25 Zip Negro", 750, 4, FF + "39/15/31/66/39153166_97333054_1000.jpg", [
     "Hoodie Fear of God Essentials con cierre completo en negro, liso al frente y con el logo estampado en la espalda.",
     "80% algodón y 20% poliéster, capucha clásica, dos bolsas al frente y puños y bajo acanalados.",
   ]),
-  ESSENTIALS("zip-homestead", "Hoodie Essentials SS25 Zip Homestead Heather", 780, 2, "https://cdn.shopify.com/s/files/1/1003/3354/files/192AS262072F_CLASSIC_FIT_FLEECE_ZIP_UP_HOODIE-HOMESTEAD_HEATHER_1_cd3fa6c0-d0da-4f0d-9968-90422fccfa56.jpg?v=1776264814" + W, [
+  ESSENTIALS("zip-homestead", "Hoodie Essentials SS25 Zip Homestead Heather", 750, 2, "https://cdn.shopify.com/s/files/1/1003/3354/files/192AS262072F_CLASSIC_FIT_FLEECE_ZIP_UP_HOODIE-HOMESTEAD_HEATHER_1_cd3fa6c0-d0da-4f0d-9968-90422fccfa56.jpg?v=1776264814" + W, [
     "Hoodie Fear of God Essentials SS26 con cierre completo en Homestead Heather, un café jaspeado, con el logo suave al tacto en la espalda.",
     "Fleece grueso de 380 g/m², capucha de doble capa, bolsas laterales, puños y bajo acanalados y etiqueta de goma en capucha y manga.",
   ]),
-  ESSENTIALS("zip-heather-stone", "Hoodie Essentials SS25 Zip Heather Stone", 780, 2, "https://images.stockx.com/images/Fear-of-God-Essentials-Womens-Classic-Fleece-Zip-Up-Hoodie-FW25-Heather-Stone-2.jpg?fit=fill&bg=FFFFFF&w=1000", [
+  ESSENTIALS("zip-heather-stone", "Hoodie Essentials SS25 Zip Heather Stone", 750, 2, "https://images.stockx.com/images/Fear-of-God-Essentials-Womens-Classic-Fleece-Zip-Up-Hoodie-FW25-Heather-Stone-2.jpg?fit=fill&bg=FFFFFF&w=1000", [
     "Hoodie Fear of God Essentials FW25 de mujer con cierre completo en Heather Stone, un beige claro jaspeado, con el logo tono sobre tono en la espalda.",
     "Fleece con capucha, bolsas al frente, puños y bajo acanalados y etiqueta Essentials en la manga.",
   ]),
@@ -379,19 +396,19 @@ window.PRODUCTS = [
     "Hoodie Essentials Shell Fleece en blanco hueso.",
     "Gráfico Fear of God al frente, 80% algodón y 20% poliéster.",
   ]),
-  ESS_ROPA("short", "homestead", "Short Essentials Classic Homestead Heather", 700, 5, "https://cdn.shopify.com/s/files/1/1003/3354/files/160AS262012F_SOCCER_FLEECE_SHORTS-HOMESTEAD_HEATHER_1_3ab5a1bd-1de6-43f9-9fc4-3f5d75ab703b.jpg?v=1776282678&width=1000", [
+  ESS_ROPA("short", "homestead", "Short Essentials Classic Homestead Heather", 450, 5, "https://cdn.shopify.com/s/files/1/1003/3354/files/160AS262012F_SOCCER_FLEECE_SHORTS-HOMESTEAD_HEATHER_1_3ab5a1bd-1de6-43f9-9fc4-3f5d75ab703b.jpg?v=1776282678&width=1000", [
     "Short Essentials Classic en café jaspeado.",
     "Felpa de 380 g/m², logo suave al tacto en la pierna y cintura elástica con cordón.",
   ]),
-  ESS_ROPA("short", "vintage-black", "Short Essentials Classic Negro Vintage", 700, 5, "https://cdn.shopify.com/s/files/1/1003/3354/files/160AS262011F_CLASSIC_SHORT-VINTAGE_BLACK_1.jpg?v=1776265380&width=1000", [
+  ESS_ROPA("short", "vintage-black", "Short Essentials Classic Negro Vintage", 450, 5, "https://cdn.shopify.com/s/files/1/1003/3354/files/160AS262011F_CLASSIC_SHORT-VINTAGE_BLACK_1.jpg?v=1776265380&width=1000", [
     "Short Essentials Classic en negro vintage.",
     "Felpa de 380 g/m², logo suave al tacto en la pierna y cintura elástica con cordón.",
   ]),
-  ESS_ROPA("short", "logo-negro", "Short Essentials Logo Track Negro", 700, 3, FF + "32/24/69/88/32246988_62181157_1000.jpg", [
+  ESS_ROPA("short", "logo-negro", "Short Essentials Logo Track Negro", 450, 3, FF + "32/24/69/88/32246988_62181157_1000.jpg", [
     "Short Essentials Logo Track en negro.",
     "Detalle de logo, cintura elástica y cordón ajustable.",
   ]),
-  ESS_ROPA("short", "oatmeal", "Short Essentials SS22 Light Oatmeal", 700, 2, "https://cdn.shopify.com/s/files/1/2999/5106/files/FearofGodEssentialsSweatshort_SS22_LightOatmeal.png?v=1766059181&width=1000", [
+  ESS_ROPA("short", "oatmeal", "Short Essentials SS22 Light Oatmeal", 450, 2, "https://cdn.shopify.com/s/files/1/2999/5106/files/FearofGodEssentialsSweatshort_SS22_LightOatmeal.png?v=1766059181&width=1000", [
     "Short Essentials SS22 en light oatmeal.",
     "Letras reflejantes en la pierna, dos bolsas laterales y una trasera.",
   ]),
@@ -410,6 +427,22 @@ window.PRODUCTS = [
   ESS_ROPA("pants", "flare-negro", "Pants Essentials Acampanado Negro", 750, 2, FF + "33/47/56/44/33475644_64483517_1000.jpg", [
     "Pants Essentials en negro con bajo acampanado.",
     "Textura de felpa y cintura con cordón.",
+  ]),
+  ESS_ROPA("playera", "negra", "Playera Essentials Logo Negra", 400, 7, FF + "33/13/55/06/33135506_63744235_1000.jpg", [
+    "Playera Essentials en negro.",
+    "Logo al frente y en la espalda, cuello redondo y manga corta.",
+  ]),
+  ESS_ROPA("playera", "negra-tonal", "Playera Essentials Logo Tonal Negra", 400, 5, FF + "19/39/20/39/19392039_43294310_1000.jpg", [
+    "Playera Essentials en negro con logo tono sobre tono.",
+    "Algodón en tejido jersey, cuello redondo y manga corta.",
+  ]),
+  ESS_ROPA("playera", "gris", "Playera Essentials Relaxed Gris", 400, 5, FF + "19/34/29/15/19342915_42613029_1000.jpg", [
+    "Playera Essentials de corte relajado en gris jaspeado.",
+    "Logo estampado al frente y en la espalda, algodón, manga corta.",
+  ]),
+  ESS_ROPA("playera", "gris-claro", "Playera Essentials Classic Gris Claro", 400, 2, FF + "32/24/59/64/32245964_62108060_1000.jpg", [
+    "Playera Essentials en gris claro.",
+    "Corte oversized, cuello redondo, manga corta y detalle de logo.",
   ]),
   // ——— Valley Dreams ———
   SHORT("denim", "Short Valley Dreams 1980s Jorts Denim", 1250, 2, KV + "valleydreams1980jorts.png?v=1778213252" + W, [
@@ -499,106 +532,111 @@ window.PRODUCTS = [
     "Hoodie Polo Ralph Lauren con cierre completo en gris jaspeado claro, con el jugador de polo bordado en azul marino al pecho."),
   POLO("negro", "Hoodie Polo Ralph Lauren Zip Negro", 1899, ML + "765883-MLM120689339176" + ML_FIN,
     "Hoodie Polo Ralph Lauren con cierre completo en negro, con el jugador de polo bordado en rojo al pecho."),
+  {
+    ...POLO("azul", "Hoodie Polo Ralph Lauren Zip Azul Marino", 1899, FF + "18/96/55/48/18965548_41310663_1000.jpg",
+      "Hoodie Polo Ralph Lauren con cierre completo en azul marino, con el jugador de polo bordado en rojo al pecho."),
+    images: LOCAL("polo-hoodie-zip-azul", 5),
+  },
   // ——— Van Cleef · joyería (fotos originales, sin recorte de fondo) ———
   {
     id: "vc-collar-oro-negro",
-    name: "Collar Van Cleef Oro y Negro",
+    name: "Collar Tipo Van Cleef Oro y Negro",
     brand: "van-cleef", category: "joyeria", price: 1500, sizes: ["Única"], raw: true, desc: VC_DESC_COLLAR,
     images: LOCAL("vc-collar-oro-negro", 2),
   },
   {
     id: "vc-collar-azul",
-    name: "Collar Van Cleef Azul",
+    name: "Collar Tipo Van Cleef Azul",
     brand: "van-cleef", category: "joyeria", price: 1500, sizes: ["Única"], raw: true, desc: VC_DESC_COLLAR,
     images: LOCAL("vc-collar-azul", 1),
   },
   {
     id: "vc-collar-blanco",
-    name: "Collar Van Cleef Blanco",
+    name: "Collar Tipo Van Cleef Blanco",
     brand: "van-cleef", category: "joyeria", price: 1500, sizes: ["Única"], raw: true, desc: VC_DESC_COLLAR,
     images: LOCAL("vc-collar-blanco", 2),
   },
   {
     id: "vc-collar-blanco-negro",
-    name: "Collar Van Cleef Blanco y Negro",
+    name: "Collar Tipo Van Cleef Blanco y Negro",
     brand: "van-cleef", category: "joyeria", price: 1500, sizes: ["Única"], raw: true, desc: VC_DESC_COLLAR,
     images: LOCAL("vc-collar-blanco-negro", 1),
   },
   {
     id: "vc-pulso-gris",
-    name: "Pulso Van Cleef Gris",
+    name: "Pulso Tipo Van Cleef Gris",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-gris", 1),
   },
   {
     id: "vc-pulso-negro-blanco",
-    name: "Pulso Van Cleef Negro y Blanco",
+    name: "Pulso Tipo Van Cleef Negro y Blanco",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-negro-blanco", 1),
   },
   {
     id: "vc-pulso-negro",
-    name: "Pulso Van Cleef Negro",
+    name: "Pulso Tipo Van Cleef Negro",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-negro", 1),
   },
   {
     id: "vc-pulso-oro-azul",
-    name: "Pulso Van Cleef Oro y Azul",
+    name: "Pulso Tipo Van Cleef Oro y Azul",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-oro-azul", 1),
   },
   {
     id: "vc-pulso-oro-negro",
-    name: "Pulso Van Cleef Oro y Negro",
+    name: "Pulso Tipo Van Cleef Oro y Negro",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-oro-negro", 1),
   },
   {
     id: "vc-pulso-oro-verde",
-    name: "Pulso Van Cleef Oro y Verde",
+    name: "Pulso Tipo Van Cleef Oro y Verde",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-oro-verde", 1),
   },
   {
     id: "vc-pulso-plata",
-    name: "Pulso Van Cleef Plata",
+    name: "Pulso Tipo Van Cleef Plata",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-plata", 1),
   },
   {
     id: "vc-pulso-purpura",
-    name: "Pulso Van Cleef Púrpura",
+    name: "Pulso TipoVan Cleef Púrpura",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-purpura", 1),
   },
   {
     id: "vc-pulso-verde",
-    name: "Pulso Van Cleef Verde",
+    name: "Pulso Tipo Van Cleef Verde",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("vc-pulso-verde", 1),
   },
     {
     id: "vc-pulso-oro",
-    name: "Pulso Van Cleef Oro",
+    name: "Pulso Tipo Van Cleef Oro",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("pulsera-oro", 1),
   },
   {
     id: "vc-pulso-rosa",
-    name: "Pulso Van Cleef Rosa",
+    name: "Pulso Tipo Van Cleef Rosa",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("pulsera-rosa", 1),
   },
   {
     id: "vc-pulso-cornalina",
-    name: "Pulso Van Cleef Cornalina",
+    name: "Pulso Tipo Van Cleef Cornalina",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("pulsera-cornalina", 1),
   },
   {
     id: "vc-pulso-blanco",
-    name: "Pulso Van Cleef Blanco",
+    name: "Pulso Tipo Van Cleef Blanco",
     brand: "van-cleef", category: "joyeria", price: 800, sizes: ["Única"], raw: true, desc: VC_DESC_PULSO,
     images: LOCAL("pulsera-blanco", 1),
   },
